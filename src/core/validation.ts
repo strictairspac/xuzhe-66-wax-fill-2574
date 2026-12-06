@@ -11,6 +11,8 @@ export function validateFields(fields: Field[], values: Parameters) {
       return '请填写' + field.label + '。'
     } else if (field.type === 'select' && !field.options?.includes(value)) {
       return '请重新选择' + field.label + '。'
+    } else if (field.pattern && !new RegExp(field.pattern).test(value.trim())) {
+      return field.label + (field.patternHint ?? '格式不对，请核对后重填。')
     }
   }
   return ''

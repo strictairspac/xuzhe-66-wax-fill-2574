@@ -1,4 +1,4 @@
-name: xuzhe-66-wax-fill
+name: xuzhe-67-cast-order
 services:
   frontend:
     build: .

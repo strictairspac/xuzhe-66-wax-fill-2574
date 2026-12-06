@@ -20,7 +20,7 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[1]" hint="筛选本批资料。演算可直接引用这里的记录。">
+    <SectionHead :title="meta.modules[1]" hint="登记每盘的件数、工时与最晚收工，接浇排程直接引用这里的记录。">
       <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
     </SectionHead>
     <section class="panel">

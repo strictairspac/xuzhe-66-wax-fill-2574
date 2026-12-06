@@ -1,13 +1,21 @@
 import { meta } from './workspace'
-import type { State } from './types'
+import type { Floor, State } from './types'
 
 const key = meta.slug + ':workspace:v1'
+
+function validFloor(floor: unknown): floor is Floor {
+  if (!floor || typeof floor !== 'object') return false
+  const candidate = floor as Floor
+  return Number.isFinite(candidate.clockMin) && Number.isFinite(candidate.shiftMin)
+    && !!candidate.trays && typeof candidate.trays === 'object'
+}
 
 export function readState(): State | undefined {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
+    if (!validFloor(data.floor)) return
     return data
   } catch {
     return undefined

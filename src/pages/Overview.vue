@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { meta } from '../core/workspace'
-import { evaluate } from '../domain/analysis'
-import { scenarios } from '../domain/controls'
+import { evaluate, handoffSummary } from '../domain/plan'
 import { useWorkspace } from '../store'
 import PlotPanel from '../components/PlotPanel.vue'
 
 const app = useWorkspace()
-const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.items, scenarios[0].values))
+const current = computed(() => evaluate(app.state.items, app.state.floor))
+const logged = computed(() => handoffSummary(app.state.items, app.state.floor).loggedPieces)
 </script>
 
 <template>
@@ -22,7 +22,7 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
     </section>
     <div class="overview-grid">
       <section class="panel"><h2>今日工作</h2><p>{{ meta.scenario }}</p><ol class="inline-list"><li v-for="step in meta.playbook.slice(0, 3)" :key="step">{{ step }}</li></ol></section>
-      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证</p>
+      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} {{ meta.unit }}在册 · {{ app.state.runs.length }} 份排程快照 · {{ app.state.handoffs.length }} 份已签发交接 · 已记件 {{ logged }} 件</p>
         <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
       </section>
     </div>

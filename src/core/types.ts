@@ -1,5 +1,5 @@
 export type InputValue = string | number
-export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[] }
+export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[]; pattern?: string; patternHint?: string }
 export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string }
 export type Scenario = { name: string; description: string; values: Record<string, InputValue> }
 export type Tone = 'good' | 'warn' | 'neutral'
@@ -16,4 +16,6 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type FloorTray = { startedMin?: number; doneMin?: number }
+export type Floor = { clockMin: number; shiftMin: number; trays: Record<string, FloorTray> }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; floor: Floor }

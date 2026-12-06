@@ -23,10 +23,11 @@
 .findings { list-style: none; padding: 0; margin: 0; }
 .findings li { display: flex; justify-content: space-between; align-items: start; border-top: 1px solid var(--line); gap: 11px; padding: 10px 0; }
 .findings p { margin-bottom: 0; font-size: 13px; overflow-wrap: anywhere; }
-.scenarios { display: grid; gap: 7px; margin: 0 0 14px; }
-.scenario { display: grid; gap: 2px; text-align: left; padding: 9px 11px; border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
-.scenario[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
-.scenario small { font-size: 12px; }
+.slots { list-style: none; padding: 0; margin: 0; display: grid; }
+.slot-row { display: flex; align-items: center; gap: 11px; border-top: 1px solid var(--line); padding: 10px 0; }
+.slot-row .slot-main { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.slot-row[data-status=running] strong { color: var(--accent); }
+.slot-row .small-button { min-height: 31px; padding-inline: 12px !important; font-size: 12px !important; }
 
 .plot-diagram { display: block; width: 100%; max-height: 255px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--line); }
 .plot-diagram rect { fill: var(--panel-strong); stroke: var(--line); vector-effect: non-scaling-stroke; }
